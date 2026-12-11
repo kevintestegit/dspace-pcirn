@@ -253,6 +253,10 @@ public class RegistrationRestRepository extends DSpaceRestRepository<Registratio
         if (registrationData == null) {
             throw new ResourceNotFoundException("The token: " + token + " couldn't be found");
         }
+        // PCIRN (rc12): link vencido é tratado como inexistente, para a tela de nova senha não abrir.
+        if (!registrationDataService.isValid(registrationData)) {
+            throw new ResourceNotFoundException("The token: " + token + " couldn't be found");
+        }
         return converter.toRest(registrationData, utils.obtainProjection());
     }
 

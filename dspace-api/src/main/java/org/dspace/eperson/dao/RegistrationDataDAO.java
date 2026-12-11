@@ -9,6 +9,7 @@ package org.dspace.eperson.dao;
 
 import java.sql.SQLException;
 import java.time.Instant;
+import java.util.List;
 
 import org.dspace.core.Context;
 import org.dspace.core.GenericDAO;
@@ -45,6 +46,23 @@ public interface RegistrationDataDAO extends GenericDAO<RegistrationData> {
      * @throws SQLException
      */
     public RegistrationData findBy(Context context, String email, RegistrationTypeEnum type) throws SQLException;
+
+    /**
+     * PCIRN: lista todos os {@link RegistrationData} de um e-mail e tipo.
+     * <p>
+     * Ao contrário de {@link #findBy(Context, String, RegistrationTypeEnum)}, não falha quando existe
+     * mais de um registro para o mesmo par (e-mail, tipo). Esses duplicados surgem com pedidos
+     * concorrentes (cliques repetidos em "Esqueceu a senha?"/"Redefinir senha") e, com findBy,
+     * travavam a conta com HTTP 400.
+     *
+     * @param context Context for the current request
+     * @param email   The email
+     * @param type    The type of the {@link RegistrationData}
+     * @return todos os registros encontrados (lista vazia se nenhum)
+     * @throws SQLException If a database error occurs
+     */
+    public List<RegistrationData> findAllBy(Context context, String email, RegistrationTypeEnum type)
+        throws SQLException;
 
     /**
      * Finds {@link RegistrationData} by token.

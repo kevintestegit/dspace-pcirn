@@ -8,6 +8,7 @@
 package org.dspace.eperson.service;
 
 import java.sql.SQLException;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -48,6 +49,12 @@ public interface RegistrationDataService extends DSpaceCRUDService<RegistrationD
     public RegistrationData findByEmail(Context context, String email) throws SQLException;
 
     RegistrationData findBy(Context context, String email, RegistrationTypeEnum type) throws SQLException;
+
+    /**
+     * PCIRN: todos os registros de um e-mail e tipo, sem exigir resultado único
+     * (ver {@link org.dspace.eperson.dao.RegistrationDataDAO#findAllBy}).
+     */
+    List<RegistrationData> findAllBy(Context context, String email, RegistrationTypeEnum type) throws SQLException;
 
     public void deleteByToken(Context context, String token) throws SQLException;
 

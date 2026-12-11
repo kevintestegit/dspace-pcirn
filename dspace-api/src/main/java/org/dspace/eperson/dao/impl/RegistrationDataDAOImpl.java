@@ -9,6 +9,7 @@ package org.dspace.eperson.dao.impl;
 
 import java.sql.SQLException;
 import java.time.Instant;
+import java.util.List;
 
 import jakarta.persistence.Query;
 import jakarta.persistence.criteria.CriteriaBuilder;
@@ -58,6 +59,26 @@ public class RegistrationDataDAOImpl extends AbstractHibernateDAO<RegistrationDa
             )
         );
         return uniqueResult(context, criteriaQuery, false, RegistrationData.class);
+    }
+
+    /**
+     * PCIRN: versão de {@link #findBy(Context, String, RegistrationTypeEnum)} que devolve todos os
+     * registros em vez de exigir resultado único (ver {@link RegistrationDataDAO#findAllBy}).
+     */
+    @Override
+    public List<RegistrationData> findAllBy(Context context, String email, RegistrationTypeEnum type)
+        throws SQLException {
+        CriteriaBuilder criteriaBuilder = getCriteriaBuilder(context);
+        CriteriaQuery criteriaQuery = getCriteriaQuery(criteriaBuilder, RegistrationData.class);
+        Root<RegistrationData> registrationDataRoot = criteriaQuery.from(RegistrationData.class);
+        criteriaQuery.select(registrationDataRoot);
+        criteriaQuery.where(
+            criteriaBuilder.and(
+                criteriaBuilder.equal(registrationDataRoot.get(RegistrationData_.email), email),
+                criteriaBuilder.equal(registrationDataRoot.get(RegistrationData_.registrationType), type)
+            )
+        );
+        return list(context, criteriaQuery, false, RegistrationData.class, -1, -1);
     }
 
     @Override

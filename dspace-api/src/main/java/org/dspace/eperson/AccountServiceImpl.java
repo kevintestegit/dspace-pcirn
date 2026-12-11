@@ -9,6 +9,10 @@ package org.dspace.eperson;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -59,6 +63,18 @@ public class AccountServiceImpl implements AccountService {
      * log4j log
      */
     private static final Logger log = LogManager.getLogger(AccountServiceImpl.class);
+
+    /**
+     * PCIRN: validade padrão (minutos) do link de senha/cadastro enviado por e-mail.
+     * Configurável em {@code pcirn.registration.token.expiration.minutes}.
+     */
+    private static final int DEFAULT_TOKEN_EXPIRATION_MINUTES = 15;
+
+    /**
+     * PCIRN: intervalo mínimo padrão (minutos) entre dois envios para o mesmo e-mail e tipo.
+     * Configurável em {@code pcirn.registration.resend.interval.minutes}.
+     */
+    private static final int DEFAULT_RESEND_INTERVAL_MINUTES = 2;
 
     private static final Map<String, BiConsumer<RegistrationData, EPerson>> allowedMergeArguments =
         Map.of(
@@ -193,7 +209,7 @@ public class AccountServiceImpl implements AccountService {
 
     /**
      * Return the e-mail address referred to by a token, or null if email
-     * address can't be found ignores expiration of token
+     * address can't be found or the token has expired (PCIRN: expiração passou a ser respeitada)
      *
      * @param context DSpace context
      * @param token   Account token
@@ -206,6 +222,12 @@ public class AccountServiceImpl implements AccountService {
         RegistrationData registrationData = registrationDataService.findByToken(context, token);
 
         if (registrationData == null) {
+            return null;
+        }
+
+        // PCIRN (rc12): o link vale por tempo limitado. Token vencido é tratado como inexistente,
+        // então a troca de senha pelo link (EPersonPasswordAddOperation -> getEPerson) é recusada.
+        if (!registrationDataService.isValid(registrationData)) {
             return null;
         }
 
@@ -513,31 +535,56 @@ public class AccountServiceImpl implements AccountService {
     protected RegistrationData sendInfo(
         Context context, String email, RegistrationTypeEnum type, boolean send
     ) throws SQLException, IOException, MessagingException, AuthorizeException {
-        // See if a registration token already exists for this user
-        RegistrationData rd = registrationDataService.findBy(context, email, type);
+        // PCIRN (rc12): o código original buscava "o" pedido existente com findBy(), que exige resultado
+        // único e lança IllegalArgumentException ("More than one result found") quando há dois ou mais
+        // pedidos para o mesmo e-mail e tipo. Duplicados surgem com pedidos concorrentes (cliques
+        // repetidos) e travavam a conta com HTTP 400 ("Request is invalid or incorrect").
+        // Além disso, o link não expirava nunca. Regras agora:
+        //   1. pedidos vencidos ou sem validade (criados antes da rc12) são apagados;
+        //   2. se existe pedido válido emitido há menos que o intervalo mínimo, nada é reenviado
+        //      (evita spam e consumo da cota do provedor de e-mail); a resposta ao usuário é a mesma;
+        //   3. senão, os pedidos restantes são apagados e um token novo, com validade limitada, é enviado.
         boolean isRegister = RegistrationTypeEnum.REGISTER.equals(type);
+        Instant now = Instant.now();
+        Duration validity = Duration.ofMinutes(configurationService.getIntProperty(
+            "pcirn.registration.token.expiration.minutes", DEFAULT_TOKEN_EXPIRATION_MINUTES));
+        Duration resendInterval = Duration.ofMinutes(configurationService.getIntProperty(
+            "pcirn.registration.resend.interval.minutes", DEFAULT_RESEND_INTERVAL_MINUTES));
 
-        // If it already exists, just re-issue it
-        if (rd == null) {
-            rd = registrationDataService.create(context);
-            rd.setRegistrationType(type);
-            rd.setToken(Utils.generateHexKey());
-
-            // don't set expiration date any more
-            //            rd.setColumn("expires", getDefaultExpirationDate());
-            rd.setEmail(email);
-            registrationDataService.update(context, rd);
-
-            // This is a potential problem -- if we create the callback
-            // and then crash, registration will get SNAFU-ed.
-            // So FIRST leave some breadcrumbs
-            if (log.isDebugEnabled()) {
-                log.debug("Created callback "
-                              + rd.getID()
-                              + " with token " + rd.getToken()
-                              + " with email \"" + email + "\"");
+        List<RegistrationData> validRequests = new ArrayList<>();
+        for (RegistrationData existing : registrationDataService.findAllBy(context, email, type)) {
+            if (existing.getExpires() == null || !registrationDataService.isValid(existing)) {
+                registrationDataService.delete(context, existing);
+            } else {
+                validRequests.add(existing);
             }
         }
+        // Mais recente primeiro (maior data de expiração = emitido por último).
+        validRequests.sort(Comparator.comparing(RegistrationData::getExpires).reversed());
+
+        if (!validRequests.isEmpty()) {
+            RegistrationData latest = validRequests.get(0);
+            // A emissão é deduzida da expiração; a tabela não guarda a data de criação.
+            Instant latestIssuedAt = latest.getExpires().minus(validity);
+            if (latestIssuedAt.plus(resendInterval).isAfter(now)) {
+                for (RegistrationData extra : validRequests.subList(1, validRequests.size())) {
+                    registrationDataService.delete(context, extra);
+                }
+                log.info("Registration request ({}) skipped: a link was already sent less than {} minute(s) ago",
+                         type, resendInterval.toMinutes());
+                return latest;
+            }
+        }
+        for (RegistrationData old : validRequests) {
+            registrationDataService.delete(context, old);
+        }
+
+        RegistrationData rd = registrationDataService.create(context);
+        rd.setRegistrationType(type);
+        rd.setToken(Utils.generateHexKey());
+        rd.setEmail(email);
+        rd.setExpires(now.plus(validity));
+        registrationDataService.update(context, rd);
 
         if (send) {
             fillAndSendEmail(context, email, isRegister, rd);

@@ -116,6 +116,12 @@ public class RegistrationDataServiceImpl implements RegistrationDataService {
     }
 
     @Override
+    public List<RegistrationData> findAllBy(Context context, String email, RegistrationTypeEnum type)
+        throws SQLException {
+        return registrationDataDAO.findAllBy(context, email, type);
+    }
+
+    @Override
     public void deleteByToken(Context context, String token) throws SQLException {
         registrationDataDAO.deleteByToken(context, token);
 

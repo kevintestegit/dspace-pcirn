@@ -174,6 +174,10 @@ public class EPersonRestRepository extends DSpaceObjectRestRepository<EPerson, E
             throw new DSpaceBadRequestException("The token given as parameter: " + token + " does not exist" +
                                                 " in the database");
         }
+        // PCIRN (rc12): mesma regra de validade dos links de senha.
+        if (!registrationDataService.isValid(registrationData)) {
+            throw new DSpaceBadRequestException("The token given as parameter has expired");
+        }
         if (es.findByEmail(context, registrationData.getEmail()) != null) {
             throw new DSpaceBadRequestException("The token given already contains an email address that resolves" +
                                                 " to an eperson");
