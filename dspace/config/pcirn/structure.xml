@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <import_structure>
     <community>
-        <name>Gestão Estratégica e Administrativa (DG)</name>
+        <name>Direção Geral (DG)</name>
         <description>Documentos da Direção Geral e da gestão institucional.</description>
         <collection><name>Portarias e Atos Normativos Internos</name></collection>
         <collection><name>Manuais de Gestão e Planejamento Estratégico</name></collection>
@@ -23,6 +23,7 @@
         <collection><name>Portarias e Atos Normativos Internos</name></collection>
         <collection><name>POP</name></collection>
         <collection><name>Manuais de Protocolos de Exames Médico-Legais</name></collection>
+        <collection><name>Relatórios Setoriais de Produtividade</name></collection>
         <collection><name>Notas Técnicas</name></collection>
     </community>
     <community>
@@ -32,6 +33,7 @@
         <collection><name>POP</name></collection>
         <collection><name>Diretrizes e Instruções de Identificação Civil e Criminal</name></collection>
         <collection><name>Manuais de Operação do Sistema ABIS/CIN</name></collection>
+        <collection><name>Relatórios Setoriais de Produtividade</name></collection>
         <collection><name>Notas Técnicas</name></collection>
     </community>
 </import_structure>
