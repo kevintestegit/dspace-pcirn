@@ -76,10 +76,28 @@
                     <dc-element>date</dc-element>
                     <dc-qualifier>issued</dc-qualifier>
                     <repeatable>false</repeatable>
-                    <label>Data de emissão, aprovação ou vigência</label>
+                    <!-- PCIRN (rc12): no front, este campo e o de período abaixo formam o bloco
+                         "Data do documento" (Dia/Mês/Ano, Mês a mês/ano ou Ano a ano). Ver
+                         PcirnDocumentDateComponent e PcirnPeriodComponent no dspace-angular. -->
+                    <label>Data do documento</label>
                     <input-type>date</input-type>
-                    <hint>Use o formato de data do formulário.</hint>
+                    <hint>Escolha se o documento tem uma data única ou se refere a um período (em meses ou em anos).</hint>
                     <required>A data é obrigatória.</required>
+                </field>
+            </row>
+            <row>
+                <field>
+                    <!-- PCIRN (rc12): período de referência no padrão ISO 8601 ("2026-03/2026-10", "2022/2024").
+                         Um ano só ("2022") é o ano do ato herdado da migração (ex.: Portaria nº 588/2022).
+                         Saiu da página 2 (texto livre) para ficar junto da data. -->
+                    <dc-schema>dc</dc-schema>
+                    <dc-element>coverage</dc-element>
+                    <dc-qualifier>temporal</dc-qualifier>
+                    <repeatable>false</repeatable>
+                    <label>Período</label>
+                    <input-type>onebox</input-type>
+                    <hint>Informe o início e o fim do período a que o documento se refere.</hint>
+                    <required></required>
                 </field>
             </row>
             <row>
@@ -168,18 +186,6 @@
                     <hint>Selecione um tipo do vocabulário institucional.</hint>
                     <required>O tipo de documento é obrigatório.</required>
                     <vocabulary>pcirn-document-types</vocabulary>
-                </field>
-            </row>
-            <row>
-                <field>
-                    <dc-schema>dc</dc-schema>
-                    <dc-element>coverage</dc-element>
-                    <dc-qualifier>temporal</dc-qualifier>
-                    <repeatable>false</repeatable>
-                    <label>Período de cobertura</label>
-                    <input-type>onebox</input-type>
-                    <hint>Use para relatórios, por exemplo: 2025-01-01 / 2025-12-31.</hint>
-                    <required></required>
                 </field>
             </row>
         </form>
