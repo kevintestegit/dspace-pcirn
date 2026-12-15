@@ -11,21 +11,16 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.anyLong;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import org.apache.http.HttpEntity;
-import org.apache.http.StatusLine;
-import org.apache.http.client.methods.CloseableHttpResponse;
-import org.apache.http.client.methods.HttpGet;
-import org.apache.http.impl.client.CloseableHttpClient;
 import org.dspace.AbstractIntegrationTestWithDatabase;
-import org.dspace.app.client.DSpaceHttpClientFactory;
 import org.dspace.builder.BundleBuilder;
 import org.dspace.builder.CollectionBuilder;
 import org.dspace.builder.CommunityBuilder;
@@ -36,6 +31,7 @@ import org.dspace.content.Item;
 import org.dspace.content.factory.ContentServiceFactory;
 import org.dspace.content.service.ItemService;
 import org.dspace.eperson.EPerson;
+import org.dspace.harvest.HarvestHttpClient;
 import org.jdom2.Element;
 import org.jdom2.Namespace;
 import org.junit.After;
@@ -133,9 +129,9 @@ public class OREIngestionCrosswalkTest extends AbstractIntegrationTestWithDataba
 
     @Test
     public void testSuccessfulBitstreamIngest() throws Exception {
-        // fully mocked response
-        try (MockedStatic<DSpaceHttpClientFactory> mockedFactory =
-                     mockHttpClient(200, "Test bitstream content")) {
+        // PCIRN rc13: o download passa pelo HarvestHttpClient da PCIRN (portas padrão, IP público,
+        // limite de tamanho), e não pelo DSpaceHttpClientFactory do 9.4; o simulado é o da PCIRN.
+        try (MockedStatic<HarvestHttpClient> mockedClient = mockHarvestHttpClient("Test bitstream content")) {
 
             Element entry = createValidOREEntry();
             crosswalk.ingest(context, item, entry, false);
@@ -209,31 +205,11 @@ public class OREIngestionCrosswalkTest extends AbstractIntegrationTestWithDataba
         return entry;
     }
 
-    private MockedStatic<DSpaceHttpClientFactory> mockHttpClient(int statusCode, String content) throws IOException {
-        MockedStatic<DSpaceHttpClientFactory> mockedFactory = Mockito.mockStatic(DSpaceHttpClientFactory.class);
-
-        CloseableHttpClient mockClient = mock(CloseableHttpClient.class);
-        DSpaceHttpClientFactory mockFactoryInstance = mock(DSpaceHttpClientFactory.class);
-        CloseableHttpResponse mockResponse = mockHttpResponse(statusCode, content);
-
-        when(mockFactoryInstance.buildWithRequestConfig(any())).thenReturn(mockClient);
-        when(mockClient.execute(any(HttpGet.class))).thenReturn(mockResponse);
-        mockedFactory.when(DSpaceHttpClientFactory::getInstance).thenReturn(mockFactoryInstance);
-
-        return mockedFactory;
-    }
-
-    private CloseableHttpResponse mockHttpResponse(int statusCode, String content) throws IOException {
-        CloseableHttpResponse mockResponse = mock(CloseableHttpResponse.class);
-        HttpEntity mockEntity = mock(HttpEntity.class);
-        StatusLine mockStatus = mock(StatusLine.class);
-
-        when(mockStatus.getStatusCode()).thenReturn(statusCode);
-        when(mockEntity.getContent()).thenReturn(new ByteArrayInputStream(content.getBytes()));
-        when(mockResponse.getStatusLine()).thenReturn(mockStatus);
-        when(mockResponse.getEntity()).thenReturn(mockEntity);
-
-        return mockResponse;
+    private MockedStatic<HarvestHttpClient> mockHarvestHttpClient(String content) {
+        MockedStatic<HarvestHttpClient> mockedClient = Mockito.mockStatic(HarvestHttpClient.class);
+        mockedClient.when(() -> HarvestHttpClient.open(any(URI.class), anyLong()))
+                    .thenAnswer(invocation -> new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8)));
+        return mockedClient;
     }
 
 }
