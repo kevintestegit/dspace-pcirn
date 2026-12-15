@@ -112,6 +112,7 @@ import org.dspace.eperson.service.GroupService;
 import org.dspace.handle.service.HandleService;
 import org.dspace.scripts.handler.DSpaceRunnableHandler;
 import org.dspace.services.ConfigurationService;
+import org.dspace.storage.secure.SecureFileAccess;
 import org.dspace.workflow.WorkflowItem;
 import org.dspace.workflow.WorkflowService;
 import org.springframework.beans.factory.InitializingBean;
@@ -203,7 +204,7 @@ public class ItemImportServiceImpl implements ItemImportService, InitializingBea
         //Ensure tempWorkDir exists
         File tempWorkDirFile = new File(tempWorkDir);
         if (!tempWorkDirFile.exists()) {
-            boolean success = tempWorkDirFile.mkdir();
+            boolean success = tempWorkDirFile.mkdirs();
             if (success) {
                 logInfo("Created org.dspace.app.batchitemimport.work.dir of: " + tempWorkDir);
             } else {
@@ -2006,6 +2007,10 @@ public class ItemImportServiceImpl implements ItemImportService, InitializingBea
                     if (!outputPath.startsWith(root) || outputPath.equals(root)) {
                         throw new IOException("Bad zip entry: " + entryName);
                     }
+                    // PCIRN rc13 (merge DSpace 9.4): soma a validação de escrita do 9.4 (SecureFileAccess),
+                    // que resolve links da pasta base, à verificação acima e aos limites de tamanho da PCIRN.
+                    SecureFileAccess.validatePathForWrite(outputPath.toString(), List.of(root.toString()),
+                        "ItemImport zip entry extraction");
                     if (entry.getMethod() != ZipEntry.STORED && entry.getMethod() != ZipEntry.DEFLATED
                         || !input.canReadEntryData(entry)) {
                         throw new IOException("Unsupported SAF ZIP entry: " + entryName);
