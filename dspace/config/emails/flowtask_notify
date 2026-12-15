@@ -10,7 +10,8 @@
 #set($emailCategory = "Submissões e workflow")
 #set($emailTitle = "Relatório de tarefa de curadoria")
 #set($emailPreheader = "Uma tarefa de curadoria foi processada no repositório.")
-#set($subject = "${config.get('dspace.name')}: Curation Task Report")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Relatório de tarefa de curadoria")
 
 Uma tarefa de curadoria foi executada na submissão abaixo.
 

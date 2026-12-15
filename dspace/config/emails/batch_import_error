@@ -9,7 +9,8 @@
 #set($emailCategory = "Administração do repositório")
 #set($emailTitle = "Falha na importação em lote")
 #set($emailPreheader = "A importação em lote não foi concluída no Repositório Institucional da PCIRN.")
-#set($subject = 'DSpace - The batch import was not completed.')
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: A importação em lote não foi concluída")
 A importação em lote iniciada pela interface do DSpace não foi concluída, pelo seguinte motivo:
  ${params[0]}
 

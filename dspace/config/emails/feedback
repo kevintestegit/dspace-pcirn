@@ -13,7 +13,8 @@
 #set($emailCategory = "Administração do repositório")
 #set($emailTitle = "Feedback recebido")
 #set($emailPreheader = "Um feedback foi recebido pelo Repositório Institucional da PCIRN.")
-#set($subject = "${config.get('dspace.name')}: Feedback Form Information")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Mensagem do formulário de contato")
 
 Comentários:
 

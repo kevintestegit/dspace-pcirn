@@ -11,7 +11,8 @@
 #set($emailActionLabel = "Acessar minhas tarefas")
 #set($emailActionUrl = $params[4])
 #set($emailPreheader = "Uma nova tarefa de submissão aguarda sua ação.")
-#set($subject = "${config.get('dspace.name')}: You have a new task")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Nova tarefa de revisão")
 
 Um novo item foi submetido:
 

@@ -11,7 +11,8 @@
 #set($emailCategory = "Solicitações de documentos")
 #set($emailTitle = "Solicitação de cópia aprovada")
 #set($emailPreheader = "Sua solicitação de cópia de documento foi aprovada.")
-#set($subject = 'Request for Copy of Restricted Document is Granted')
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Pedido de cópia de documento restrito aprovado")
 Prezado(a) ${params[0]},
 
 Sua solicitação de cópia do(s) arquivo(s) do documento abaixo foi aprovada por ${params[3]}. O(s) arquivo(s) solicitado(s) está(ão) anexado(s).

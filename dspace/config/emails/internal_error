@@ -13,7 +13,8 @@
 #set($emailCategory = "Administração do repositório")
 #set($emailTitle = "Erro interno do repositório")
 #set($emailPreheader = "O repositório registrou um erro interno do servidor.")
-#set($subject = "${config.get('dspace.name')}: Internal Server Error")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Erro interno do servidor")
 Ocorreu um erro interno do servidor em ${params[0]}:
 
 Data:       ${params[1]}

@@ -7,7 +7,8 @@
 #set($emailCategory = "Submissões e workflow")
 #set($emailTitle = "Submissão aprovada e arquivada")
 #set($emailPreheader = "Sua submissão foi aprovada e arquivada no repositório.")
-#set($subject = "${config.get('dspace.name')}: Submission Approved and Archived")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Documento aprovado e publicado")
 
 Você submeteu o seguinte item:
 

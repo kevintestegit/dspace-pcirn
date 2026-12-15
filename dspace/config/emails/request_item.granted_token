@@ -16,7 +16,8 @@
 #set($emailActionLabel = "Acessar arquivos")
 #set($emailActionUrl = $params[6])
 #set($emailPreheader = "Seu acesso seguro aos arquivos solicitados foi concedido.")
-#set($subject = 'Request for Copy of Restricted Document is Granted')
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Pedido de cópia de documento restrito aprovado")
 Prezado(a) ${params[0]},
 
 Sua solicitação de cópia do(s) arquivo(s) do documento abaixo foi aprovada. O botão abaixo dará acesso aos arquivos solicitados.

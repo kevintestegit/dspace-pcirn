@@ -11,7 +11,8 @@
 #set($emailActionLabel = "Acessar minhas submissões")
 #set($emailActionUrl = $params[4])
 #set($emailPreheader = "Sua submissão foi rejeitada e precisa de atenção.")
-#set($subject = "${config.get('dspace.name')}: Submission Rejected")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Documento devolvido")
 
 Você submeteu o seguinte item:
 

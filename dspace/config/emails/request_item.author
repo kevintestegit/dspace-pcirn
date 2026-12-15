@@ -16,7 +16,8 @@
 #set($emailActionLabel = "Responder solicitação")
 #set($emailActionUrl = $params[6])
 #set($emailPreheader = "Um usuário solicitou uma cópia de documento restrito.")
-#set($subject = "${config.get('dspace.name')}: Request copy of document")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Pedido de cópia de documento")
 
 Prezado(a) ${params[7]},
 

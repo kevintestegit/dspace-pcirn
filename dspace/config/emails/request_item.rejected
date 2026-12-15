@@ -11,7 +11,8 @@
 #set($emailCategory = "Solicitações de documentos")
 #set($emailTitle = "Solicitação de cópia recusada")
 #set($emailPreheader = "Sua solicitação de cópia de documento foi recusada.")
-#set($subject = 'Request for Copy of Restricted Document is Denied')
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Pedido de cópia de documento restrito negado")
 Prezado(a) ${params[0]},
 
 Sua solicitação de cópia do(s) arquivo(s) do documento abaixo foi recusada por ${params[3]}.

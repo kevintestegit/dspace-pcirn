@@ -6,7 +6,8 @@
 #set($emailCategory = "Administração do repositório")
 #set($emailTitle = "Verificação do repositório concluída")
 #set($emailPreheader = "A verificação de saúde do repositório foi concluída.")
-#set($subject = "${config.get('dspace.name')}: Repository healthcheck")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Verificação de saúde do repositório")
 A verificação de saúde foi concluída com a seguinte saída:
 
 ${params[0]}

@@ -6,7 +6,8 @@
 #set($emailCategory = "Inscrições e atualizações")
 #set($emailTitle = "Atualizações das suas inscrições")
 #set($emailPreheader = "Veja as novidades dos itens e coleções que você acompanha.")
-#set($subject = "${config.get('dspace.name')} Subscriptions")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Novidades das suas assinaturas")
 Este e-mail foi enviado pelo ${config.get('dspace.name')} com base nas preferências de inscrição selecionadas.
 
 #if( not( "$params[0]" == "" ))

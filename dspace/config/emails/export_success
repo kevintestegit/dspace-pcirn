@@ -10,7 +10,8 @@
 #set($emailActionLabel = "Baixar arquivo")
 #set($emailActionUrl = $params[0])
 #set($emailPreheader = "O arquivo exportado está pronto para download.")
-#set($subject = "${config.get('dspace.name')}: Item export requested is ready for download")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: A exportação de itens solicitada está pronta para download")
 A exportação do item solicitada no repositório está pronta para download.
 
 O botão abaixo permite baixar o arquivo compactado.

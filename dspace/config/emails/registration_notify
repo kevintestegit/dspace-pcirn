@@ -11,7 +11,8 @@
 #set($emailCategory = "Cadastro e acesso")
 #set($emailTitle = "Novo cadastro no repositório")
 #set($emailPreheader = "Um novo usuário foi cadastrado no repositório.")
-#set($subject = "${config.get('dspace.name')}: Registration Notification")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Notificação de novo cadastro")
 
 Um novo usuário foi cadastrado em ${params[0]}, em ${params[1]}:
 

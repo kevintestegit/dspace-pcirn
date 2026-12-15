@@ -9,7 +9,8 @@
 #set($emailCategory = "Administração do repositório")
 #set($emailTitle = "Importação em lote concluída")
 #set($emailPreheader = "A importação em lote foi concluída no Repositório Institucional da PCIRN.")
-#set($subject = 'DSpace - Batch import successfully completed')
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Importação em lote concluída")
 A importação em lote de itens iniciada pela interface do DSpace foi concluída com sucesso.
 
 O arquivo de mapa da importação está disponível no seguinte caminho: ${params[0]}

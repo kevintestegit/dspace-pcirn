@@ -9,7 +9,8 @@
 #set($emailActionLabel = "Confirmar meu cadastro")
 #set($emailActionUrl = $params[0])
 #set($emailPreheader = "Confirme seu cadastro no Repositório Institucional da PCIRN.")
-#set($subject = "${config.get('dspace.name')} Account Registration")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Cadastro de conta")
 #set($phone = $config.get('mail.message.helpdesk.telephone'))
 Para concluir o cadastro da sua conta no ${config.get('dspace.name')}, clique no botão abaixo.
 

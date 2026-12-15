@@ -11,7 +11,8 @@
 #set($emailCategory = "Administração do repositório")
 #set($emailTitle = "Falha na coleta")
 #set($emailPreheader = "A coleta de uma coleção encontrou um erro.")
-#set($subject = "${config.get('dspace.name')}: Harvesting Error")
+## PCIRN rc13: assunto traduzido para o português (o corpo já estava em português).
+#set($subject = "${config.get('dspace.name')}: Erro na coleta de outro repositório")
 Falha na coleta da coleção ${params[0]}:
 
 Data:       	${params[1]}
