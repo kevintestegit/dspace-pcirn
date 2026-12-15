@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PCIRN rc13 (M25): estrutura organizacional da Polícia Científica do RN para o campo
+  "Unidade responsável" (dc.creator). Primeiro nível: unidade (Direção Geral, institutos e
+  regionais); segundo nível: núcleos e depois setores. Unidades desativadas não entram.
+  Com hierarchy.store = true (authority.cfg), o valor gravado é o caminho, por exemplo
+  "Instituto de Criminalística (IC) - Núcleo de Perícias Externas (PCI-IC-NPE)". Escolher só a
+  unidade grava apenas o nome dela, igual aos documentos antigos (ex.: "Instituto de Identificação (II)").
+  Atenção: os nomes (label) entram no valor gravado. Mudar um nome aqui não altera documentos já
+  publicados; esses precisam ser corrigidos no editor de metadados.
+-->
+<node id="PCIRN_UNIDADES" label="Unidades da PCIRN">
+    <isComposedBy>
+        <node id="DG" label="Direção Geral (DG)">
+            <isComposedBy>
+                <node id="PCI-NEA" label="Núcleo de Engenharia e Arquitetura (PCI-NEA)"/>
+                <node id="PCI-NEA-FISCAL" label="Fiscalização de Obras do Núcleo de Engenharia e Arquitetura (PCI-NEA-FISCAL)"/>
+                <node id="PCI-NEPI" label="Núcleo de Estatística Pericial (PCI-NEPI)"/>
+                <node id="PCI-NESST" label="Núcleo de Engenharia de Segurança e Saúde no Trabalho (PCI-NESST)"/>
+                <node id="PCI-NGE" label="Núcleo de Gestão Estratégica (PCI-NGE)"/>
+                <node id="PCI-NGR" label="Núcleo de Gestão de Riscos (PCI-NGR)"/>
+                <node id="PCI-NIIT" label="Núcleo de Inteligência (PCI-NIIT)"/>
+                <node id="PCI-NPI" label="Núcleo de Proteção Institucional (PCI-NPI)"/>
+                <node id="PCI-NTI" label="Núcleo de Tecnologia da Informação (PCI-NTI)"/>
+                <node id="PCI-NUCOM" label="Núcleo de Controle e Monitoramento (PCI-NUCOM)"/>
+                <node id="PCI-NUGAC" label="Núcleo de Gestão de Aquisições e Contratos (PCI-NUGAC)"/>
+                <node id="PCI-NUGECID" label="Núcleo de Gestão do Conhecimento, Informação, Documentação e Memória (PCI-NUGECID)"/>
+                <node id="PCI-NUGEP" label="Núcleo de Gestão de Pessoas (PCI-NUGEP)"/>
+                <node id="PCI-NULOG-CENTRAL" label="Núcleo de Logística Central (PCI-NULOG-CENTRAL)"/>
+                <node id="PCI-CG-SVP" label="Setor de Verificação Preliminar da Corregedoria-Geral (PCI-CG-SVP)"/>
+                <node id="PCI-COPER-CHEFIA" label="Setor de Chefia do Centro de Operações Periciais (PCI-COPER-CHEFIA)"/>
+                <node id="PCI-COPER-OPERACOES" label="Setor de Operações do Centro de Operações Periciais (PCI-COPER-OPERACOES)"/>
+                <node id="PCI-CSE" label="Comitê Setorial de Ética (PCI-CSE)"/>
+            </isComposedBy>
+        </node>
+        <node id="IC" label="Instituto de Criminalística (IC)">
+            <isComposedBy>
+                <node id="PCI-IC-NA" label="Núcleo Administrativo do Instituto de Criminalística (PCI-IC-NA)"/>
+                <node id="PCI-IC-NLPF" label="Núcleo de Laboratório de Perícias Forenses (PCI-IC-NLPF)"/>
+                <node id="PCI-IC-NPE" label="Núcleo de Perícias Externas (PCI-IC-NPE)"/>
+                <node id="PCI-IC-NPI" label="Núcleo de Perícias Internas (PCI-IC-NPI)"/>
+                <node id="PCI-IC-NUCLEO-PERICIA-MERCEOLO" label="Núcleo de Perícia Merceológica (PCI-IC-NUCLEO-PERICIA-MERCEOLO)"/>
+                <node id="PCI-IC-NA-SAA" label="Setor de Apoio Administrativo do Instituto de Criminalística (PCI-IC-NA-SAA)"/>
+                <node id="PCI-IC-NA-SELOG" label="Setor de Logística do Instituto de Criminalística (PCI-IC-NA-SELOG)"/>
+                <node id="PCI-IC-NA-SPCV" label="Setor de Protocolo e Custódia de Vestígios (PCI-IC-NA-SPCV)"/>
+                <node id="PCI-IC-NLPF-SBioF" label="Setor de Biologia Forense (PCI-IC-NLPF-SBioF)"/>
+                <node id="PCI-IC-NLPF-SQF" label="Setor de Química Forense (PCI-IC-NLPF-SQF)"/>
+                <node id="PCI-IC-NLPF-STF" label="Setor de Toxicologia Forense (PCI-IC-NLPF-STF)"/>
+                <node id="PCI-IC-NPE-SCCP" label="Setor de Perícias em Local de Crime Contra o Patrimônio (PCI-IC-NPE-SCCP)"/>
+                <node id="PCI-IC-NPE-SCCV" label="Setor de Crime Contra a Vida (PCI-IC-NPE-SCCV)"/>
+                <node id="PCI-IC-NPE-SELMA" label="Setor de Perícias de Engenharia Legal e Meio Ambiente (PCI-IC-NPE-SELMA)"/>
+                <node id="PCI-IC-NPE-SRSF" label="Setor de Perícias de Reprodução Simulada dos Fatos (PCI-IC-NPE-SRSF)"/>
+                <node id="PCI-IC-NPI-SBF" label="Setor de Perícias de Balística Forense (PCI-IC-NPI-SBF)"/>
+                <node id="PCI-IC-NPI-SCFA" label="Setor de Computação Forense e Audiovisual (PCI-IC-NPI-SCFA)"/>
+                <node id="PCI-IC-NPI-SIV" label="Setor de Perícias de Identificação Veicular (PCI-IC-NPI-SIV)"/>
+                <node id="PCI-IC-NPI-SPC" label="Setor de Perícias Contábeis (PCI-IC-NPI-SPC)"/>
+                <node id="PCI-IC-NPI-SPD" label="Setor de Perícias de Documentoscopia (PCI-IC-NPI-SPD)"/>
+                <node id="PCI-IC-RESIDUOGRAFICO" label="Setor de Perícias Residuográficas (PCI-IC-RESIDUOGRAFICO)"/>
+                <node id="PCI-IC-SETOR-DE-PROJETOS" label="Setor de Projetos do Instituto de Criminalística (PCI-IC-SETOR-DE-PROJETOS)"/>
+            </isComposedBy>
+        </node>
+        <node id="II" label="Instituto de Identificação (II)">
+            <isComposedBy>
+                <node id="PCI-II-NA" label="Núcleo Administrativo do Instituto de Identificação (PCI-II-NA)"/>
+                <node id="PCI-II-NCE" label="Núcleo de Controle Externo do Instituto de Identificação (PCI-II-NCE)"/>
+                <node id="PCI-II-NI" label="Núcleo de Identificação (PCI-II-NI)"/>
+                <node id="PCI-II-SA" label="Setor Administrativo do Instituto de Identificação (PCI-II-SA)"/>
+                <node id="PCI-II-SAC" label="Setor de Acordos e Convênios do Instituto de Identificação (PCI-II-SAC)"/>
+                <node id="PCI-II-SAI" label="Setor de Apoio à Investigação (PCI-II-SAI)"/>
+                <node id="PCI-II-SAPA" label="Setor Administrativo dos Postos Avançados de Atendimento (PCI-II-SAPA)"/>
+                <node id="PCI-II-SAud" label="Setor de Auditoria do Instituto de Identificação (PCI-II-SAud)"/>
+                <node id="PCI-II-SLog" label="Setor de Logística do Instituto de Identificação (PCI-II-SLog)"/>
+                <node id="PCI-II-SBP" label="Setor de Biometria e Papiloscopia (PCI-II-SBP)"/>
+                <node id="PCI-II-SOI" label="Setor Operacional de Identificação (PCI-II-SOI)"/>
+                <node id="PCI-II-SRFH" label="Setor de Representação Facial Humana (PCI-II-SRFH)"/>
+                <node id="PCI-II-SSS" label="Setor de Serviço Social do Instituto de Identificação (PCI-II-SSS)"/>
+                <node id="PCI-II-SSTI" label="Setor de Suporte e Tecnologia da Informação do Instituto de Identificação (PCI-II-SSTI)"/>
+            </isComposedBy>
+        </node>
+        <node id="IML" label="Instituto de Medicina Legal (IML)">
+            <isComposedBy>
+                <node id="PCI-IML-NA" label="Núcleo Administrativo do Instituto de Medicina Legal (PCI-IML-NA)"/>
+                <node id="PCI-IML-NAAF" label="Núcleo de Antropologia e Arqueologia Forense (PCI-IML-NAAF)"/>
+                <node id="PCI-IML-NML" label="Núcleo de Medicina Legal (PCI-IML-NML)"/>
+                <node id="PCI-IML-NTNF" label="Núcleo de Tanatologia Forense do Instituto de Medicina Legal (PCI-IML-NTNF)"/>
+                <node id="PCI-IML-REC" label="Setor de Recepções do Instituto de Medicina Legal (PCI-IML-REC)"/>
+                <node id="PCI-IML-SA" label="Setor de Acolhimento Psicossocial do Instituto de Medicina Legal (PCI-IML-SA)"/>
+                <node id="PCI-IML-SAAF" label="Setor de Antropologia e Arqueologia Forense (PCI-IML-SAAF)"/>
+                <node id="PCI-IML-SAIML" label="Setor Administrativo do Instituto de Medicina Legal (PCI-IML-SAIML)"/>
+                <node id="PCI-IML-SATN" label="Setor de Atendimento do Necrotério (PCI-IML-SATN)"/>
+                <node id="PCI-IML-SATRC" label="Setor de Atendimento da Traumatologia a Custodiados (PCI-IML-SATRC)"/>
+                <node id="PCI-IML-SATRP" label="Setor de Atendimento da Traumatologia ao Público (PCI-IML-SATRP)"/>
+                <node id="PCI-IML-SbAF" label="Subsetor de Arqueologia Forense (PCI-IML-SbAF)"/>
+                <node id="PCI-IML-SC" label="Setor de Cartório do Instituto de Medicina Legal (PCI-IML-SC)"/>
+            </isComposedBy>
+        </node>
+        <node id="REG-MOSSORO" label="Regional de Mossoró">
+            <isComposedBy>
+                <node id="PCI-MOSSORO-IC-NC" label="Núcleo de Criminalística de Mossoró (PCI-MOSSORO-IC-NC)"/>
+                <node id="PCI-MOSSORO-IML-NML" label="Núcleo de Medicina Legal de Mossoró (PCI-MOSSORO-IML-NML)"/>
+            </isComposedBy>
+        </node>
+        <node id="REG-PDF" label="Regional de Pau dos Ferros">
+            <isComposedBy>
+                <node id="PCI-PDF-NC" label="Núcleo de Criminalística da Regional de Pau dos Ferros (PCI-PDF-NC)"/>
+                <node id="PCI-PDF-NECROTERIO" label="Núcleo de Necropsia da Regional de Pau dos Ferros (PCI-PDF-NECROTERIO)"/>
+                <node id="PCI-PDF-NI" label="Núcleo de Identificação da Regional de Pau dos Ferros (PCI-PDF-NI)"/>
+                <node id="PCI-PDF-NML" label="Núcleo de Medicina Legal da Regional de Pau dos Ferros (PCI-PDF-NML)"/>
+            </isComposedBy>
+        </node>
+        <node id="REG-CAICO" label="Regional de Caicó">
+            <isComposedBy>
+                <node id="PCI-CAICO-IC-NC" label="Núcleo de Criminalística da Regional do Caicó (PCI-CAICO-IC-NC)"/>
+                <node id="PCI-CAICO-IDENTIFICACAO" label="Núcleo de Identificação da Regional de Caicó (PCI-CAICO-IDENTIFICACAO)"/>
+                <node id="PCI-CAICO-IML-NML" label="Núcleo do IML da Regional de Caicó (PCI-CAICO-IML-NML)"/>
+                <node id="PCI-CAICO-NI_CHEFIA" label="Chefia do Núcleo de Identificação da Regional de Caicó (PCI-CAICO-NI_CHEFIA)"/>
+                <node id="PCI-CAICO-SAADM" label="Setor de Apoio Administrativo da Regional de Caicó (PCI-CAICO-SAADM)"/>
+                <node id="PCI-CAICO-SBF" label="Setor de Balística Forense da Regional de Caicó (PCI-CAICO-SBF)"/>
+                <node id="PCI-CAICO-SIV" label="Setor de Perícias de Identificação Veicular da Regional de Caicó (PCI-CAICO-SIV)"/>
+                <node id="PCI-CAICO-SPF" label="Setor de Psicologia Forense da Regional de Caicó (PCI-CAICO-SPF)"/>
+                <node id="PCI-CAICO-ST" label="Setor de Transportes da Regional de Caicó (PCI-CAICO-ST)"/>
+            </isComposedBy>
+        </node>
+    </isComposedBy>
+</node>

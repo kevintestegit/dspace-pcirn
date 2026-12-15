@@ -65,9 +65,12 @@
                     <dc-qualifier></dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Unidade responsável</label>
+                    <!-- PCIRN rc13 (M25): lista fechada em árvore (unidade e, se for o caso, núcleo ou setor),
+                         em controlled-vocabularies/pcirn-unidades.xml. Antes era texto livre. -->
                     <input-type>onebox</input-type>
-                    <hint>Informe a unidade, instituto ou direção emissora.</hint>
+                    <hint>Escolha a unidade e, se for o caso, o núcleo ou setor responsável. Digite para buscar (ex.: NUGEP).</hint>
                     <required>A unidade responsável é obrigatória.</required>
+                    <vocabulary closed="true">pcirn-unidades</vocabulary>
                 </field>
             </row>
             <row>
