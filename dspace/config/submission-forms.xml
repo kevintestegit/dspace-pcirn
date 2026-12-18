@@ -181,17 +181,18 @@
                 </field>
             </row>
             <row>
-                <!-- PCIRN rc14 (M35): lista fechada; texto digitado fora da lista não é gravado. -->
+                <!-- PCIRN rc14 (M35): lista suspensa (dropdown) com os tipos institucionais. Só grava valores da
+                     lista e grava o CÓDIGO (ex.: POP), como os itens migrados; texto livre não é aceito.
+                     A lista fica em form-value-pairs "pcirn_document_types", no fim deste arquivo. -->
                 <field>
                     <dc-schema>dc</dc-schema>
                     <dc-element>type</dc-element>
                     <dc-qualifier></dc-qualifier>
-                    <repeatable>true</repeatable>
+                    <repeatable>false</repeatable>
                     <label>Tipo de documento</label>
-                    <input-type>tag</input-type>
-                    <hint>Selecione um tipo do vocabulário institucional.</hint>
+                    <input-type value-pairs-name="pcirn_document_types">dropdown</input-type>
+                    <hint>Selecione o tipo de documento na lista.</hint>
                     <required>O tipo de documento é obrigatório.</required>
-                    <vocabulary closed="true">pcirn-document-types</vocabulary>
                 </field>
             </row>
         </form>
@@ -1517,6 +1518,57 @@
     <!-- stores the associated stored-values in the database.                  -->
 
     <form-value-pairs>
+        <!-- PCIRN rc14 (M35): tipos de documento (mesma lista e códigos de controlled-vocabularies/pcirn-document-types.xml). -->
+        <value-pairs value-pairs-name="pcirn_document_types" dc-term="type">
+            <pair>
+                <displayed-value>Portaria e Ato Normativo Interno</displayed-value>
+                <stored-value>PORTARIA</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Boletim Administrativo</displayed-value>
+                <stored-value>BOLETIM_ADMINISTRATIVO</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Documento institucional</displayed-value>
+                <stored-value>DOCUMENTO_INSTITUCIONAL</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Tutorial</displayed-value>
+                <stored-value>TUTORIAL</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Procedimento Operacional Padrão (POP)</displayed-value>
+                <stored-value>POP</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Procedimento Administrativo Padrão (PAP)</displayed-value>
+                <stored-value>PAP</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Relatório de Produtividade</displayed-value>
+                <stored-value>RELATORIO_PRODUTIVIDADE</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Relatório de Prestação de Contas</displayed-value>
+                <stored-value>RELATORIO_CONTAS</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Nota Técnica</displayed-value>
+                <stored-value>NOTA_TECNICA</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Memória Institucional</displayed-value>
+                <stored-value>MEMORIA_INSTITUCIONAL</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Diretriz e Instrução Normativa/Operacional</displayed-value>
+                <stored-value>DIRETRIZ_INSTRUCAO</stored-value>
+            </pair>
+            <pair>
+                <displayed-value>Produção Científica</displayed-value>
+                <stored-value>PRODUCAO_CIENTIFICA</stored-value>
+            </pair>
+        </value-pairs>
         <value-pairs value-pairs-name="common_identifiers" dc-term="identifier">
             <pair>
                 <displayed-value>ISSN</displayed-value>
