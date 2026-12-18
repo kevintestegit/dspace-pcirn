@@ -75,6 +75,8 @@
                 <entry key="pcirnProducao" value-ref="pcirnProducaoConfiguration" />
                 <entry key="pcirnRelatorios" value-ref="pcirnRelatoriosConfiguration" />
                 <entry key="pcirnMemoriaInstitucional" value-ref="pcirnMemoriaInstitucionalConfiguration" />
+                <!-- PCIRN rc14 (M33) -->
+                <entry key="pcirnBoletins" value-ref="pcirnBoletinsConfiguration" />
                 <!--<entry key="123456789/7621" value-ref="defaultConfiguration"/>-->
                 <!-- Used to show filters and results on MyDSpace -->
                 <!-- Do not change the id of special entries or else they won't work -->
@@ -403,6 +405,19 @@
             <list>
                 <value>(search.resourcetype:Item AND latestVersion:true)</value>
                 <value>itemtype:POP</value>
+                <value>-withdrawn:true AND -discoverable:false</value>
+            </list>
+        </property>
+    </bean>
+
+    <!-- PCIRN rc14 (M33): categoria "Boletins Administrativos" (Lista de Coleções). -->
+    <bean id="pcirnBoletinsConfiguration" class="org.dspace.discovery.configuration.DiscoveryConfiguration"
+          scope="prototype" parent="defaultConfiguration">
+        <property name="id" value="pcirnBoletins"/>
+        <property name="defaultFilterQueries">
+            <list>
+                <value>(search.resourcetype:Item AND latestVersion:true)</value>
+                <value>itemtype:BOLETIM_ADMINISTRATIVO</value>
                 <value>-withdrawn:true AND -discoverable:false</value>
             </list>
         </property>

@@ -2,6 +2,8 @@
 <node id="PCIRN_DOCUMENT_TYPES" label="Tipos de documento PCIRN">
     <isComposedBy>
         <node id="PORTARIA" label="Portaria e Ato Normativo Interno" />
+        <!-- PCIRN rc14 (M33) -->
+        <node id="BOLETIM_ADMINISTRATIVO" label="Boletim Administrativo" />
         <node id="DOCUMENTO_INSTITUCIONAL" label="Documento institucional" />
         <node id="TUTORIAL" label="Tutorial" />
         <node id="POP" label="Procedimento Operacional Padrão (POP)" />
