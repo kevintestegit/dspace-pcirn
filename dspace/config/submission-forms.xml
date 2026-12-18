@@ -125,6 +125,8 @@
                     <input-type>onebox</input-type>
                     <hint>Informe a URL completa do documento ou tutorial, começando por http:// ou https://. Deixe em branco para publicações com PDF.</hint>
                     <required></required>
+                    <!-- PCIRN rc14 (M28): só aceita endereço http(s) completo, sem espaços; vazio continua permitido. -->
+                    <regex>^https?://[^\s]+$</regex>
                 </field>
             </row>
             <row>
@@ -179,6 +181,7 @@
                 </field>
             </row>
             <row>
+                <!-- PCIRN rc14 (M35): lista fechada; texto digitado fora da lista não é gravado. -->
                 <field>
                     <dc-schema>dc</dc-schema>
                     <dc-element>type</dc-element>
@@ -188,7 +191,7 @@
                     <input-type>tag</input-type>
                     <hint>Selecione um tipo do vocabulário institucional.</hint>
                     <required>O tipo de documento é obrigatório.</required>
-                    <vocabulary>pcirn-document-types</vocabulary>
+                    <vocabulary closed="true">pcirn-document-types</vocabulary>
                 </field>
             </row>
         </form>
